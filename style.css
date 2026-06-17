@@ -1,0 +1,571 @@
+/* Обнулення стандартних відступів браузера */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Загальні налаштування для всього сайту */
+html {
+    scroll-behavior: smooth; 
+    font-family: 'Montserrat', sans-serif;
+    background-color: #080808; 
+    color: #ffffff;
+}
+
+/* Шапка сайту — розміщена поверх картинки */
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 8%;
+    z-index: 10;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 45px;
+}
+
+.nav-item {
+    color: #9441f9; /* Зроблено трохи яскравішим для кращої видимості на foto */
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #ffffff; 
+}
+
+/* Головний екран — КАРТИНКА НА ВЕСЬ ЕКРАН ПО ШИРИНІ ТА ВИСОТІ */
+.hero-section {
+    height: 100vh; /* 100% висоти екрана */
+    width: 100%;  /* 100% ширини екрана */
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    position: relative;
+    overflow: hidden;
+    
+    /* Встановлення картинки фоном */
+    background-image: url('сайт портфоліо фото.png'); 
+    background-size: cover; /* Заповнює весь екран без спотворень */
+    background-position: center; /* Центрує зображення */
+    background-repeat: no-repeat;
+}
+
+/* Напівпрозорий шар, щоб текст та меню на картинці ідеально читалися */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 8, 8, 0.5); /* Затемнення картинки на 50% */
+    z-index: 1;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    z-index: 2; /* Піднімає контент над темним шаром фону */
+    margin-top: 80px; /* Зсув вниз, щоб звільнити місце під шапку */
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+/* Головний заголовок — Чітко у 2 рядки */
+.hero-title {
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 50px;
+    max-width: 14ch; /* Автоматично переносить текст у два рядки на десктопах */
+}
+
+/* Фірмовий фіолетовий колір тексту */
+.purple-text {
+    color: #5d45d6; 
+}
+
+/* Стилізація оригінальної кнопки з тонкою рамкою */
+.btn-projects {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 36px;
+    border: 1px solid #9441f9; 
+    border-radius: 14px; 
+    color: #9441f9; 
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-projects:hover {
+    color: #ffffff;
+    border-color: #5d45d6; 
+    background-color: rgba(93, 69, 214, 0.15);
+}
+
+.arrow-svg {
+    transition: transform 0.3s ease;
+}
+
+.btn-projects:hover .arrow-svg {
+    transform: translate(2px, -2px); 
+}
+
+/* Секція "Наші проєкти" */
+.projects-section {
+    background-color: #0c0c0c; 
+    padding: 110px 8%;
+    min-height: 80vh;
+    scroll-margin-top: 40px; 
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projects-heading {
+    font-size: 42px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.projects-heading::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: #5d45d6;
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+/* Контейнер для карток */
+.projects-grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* ВИПРАВЛЕНО КЛАС: Стилізація великої картки проєкту */
+.project-card {
+    width: 100%;
+    background-color: #121212;
+    border: 1px solid #282828; 
+    border-radius: 20px; /* Заокруглення рамки */
+    overflow: hidden; /* Обрізає краї картинки під радіус рамки */
+    position: relative;
+    cursor: pointer;
+    
+    /* ЦЕЙ ВІДСТУП СТВОРЮЄ КРАСИВУ ВІДСТАНЬ МІЖ ВСІМА ТРЬОМА КАРТКАМИ */
+    margin-bottom: 60px; 
+    transition: border-color 0.3s ease;
+}
+
+/* Прибираємо зайвий відступ у найостаннішої третьої картки, щоб знизу все було рівно */
+.project-card:last-child {
+    margin-bottom: 0;
+}
+
+.project-card:hover {
+    border-color: #5d45d6; /* Підсвічування всієї картки при наведенні */
+}
+
+/* Оболонка зображення всередині картки */
+.card-image-wrapper {
+    width: 100%;
+    height: 600px; /* Висота карток */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Картинка проєкту: ідеально заповнює рамку і повторює її заокруглення */
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Заповнює весь простір картки без чорних полів */
+    object-position: top center; /* Центрує картинку по верхньому краю сайту */
+    border-radius: 20px; 
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Плавна анімація масштабування */
+}
+
+/* ВИПРАВЛЕНО КЛАС: Ефект плавного збільшення картинки на 5% при наведенні мишки на актуальну картку */
+.project-card:hover .project-img {
+    transform: scale(1.05); 
+}
+
+/* Текстова інформація під картинкою проєкту */
+.card-info {
+    padding: 30px;
+    background-color: #121212;
+}
+
+.project-card-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.project-card-desc {
+    font-size: 15px;
+    color: #707070;
+    line-height: 1.6;
+}
+
+/* Адаптивність під мобільні екрани */
+@media (max-width: 1024px) {
+    .hero-container {
+        text-align: center;
+        justify-content: center;
+    }
+    .hero-content {
+        max-width: 100%;
+    }
+    .hero-title {
+        font-size: 38px;
+        max-width: 100%; 
+    }
+    .nav-menu {
+        justify-content: center;
+    }
+    .projects-heading {
+        font-size: 32px;
+    }
+    .projects-heading::after {
+        margin: 15px auto 0 auto;
+    }
+    .card-image-wrapper {
+        height: 400px; /* Менша адаптивна висота картки для телефонів */
+    }
+    .project-card {
+        margin-bottom: 40px; /* Трохи менший відступ на мобільних */
+    }
+}
+.about-me-simple {
+    text-align: center; /* Це просто вирівнює весь текст по центру */
+    padding: 100px 50px; /* Додає трохи простору зверху та знизу, щоб текст не злипався */
+}
+
+.about-me-simple {
+    text-align: center; /* Це просто вирівнює весь текст по центру */
+    padding: 100px 50px; /* Додає трохи простору зверху та знизу, щоб текст не злипався */
+}
+.about-me-simple {
+    text-align: center; /* Центрує текст */
+    padding: 50px 20px; /* Відступи */
+}
+
+/* Робить більшим заголовок "Про мене" */
+.about-me-simple h3 {
+    font-size: 36px;    /* Збільште або зменште це число, якщо потрібно */
+    margin-bottom: 15px;
+}
+
+/* Робить більшим сам текст під заголовком */
+.about-me-simple p {
+    font-size: 22px;    /* Збільште або зменште це число, якщо потрібно */
+    line-height: 1.5;   /* Робить гарний відступ між рядками */
+}
+
+
+.about-me-simple {
+    text-align: center;
+    /* padding: ТУТ ПЕРШЕ ЧИСЛО (20px) — це відступ від карток. 
+       Якщо хочете ще ближче, зробіть 10px або 0 */
+    padding: 20px 20px 60px 20px; 
+}
+
+.about-me-simple h3 {
+    font-size: 36px;
+    margin-top: 0;       /* Прибирає стандартний верхній відступ браузера */
+    margin-bottom: 15px; /* Відступ між заголовком та текстом */
+}
+
+.about-me-simple p {
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 0;           /* Прибирає зайві відступи навколо тексту */
+}
+
+.about-me-simple {
+    text-align: center;
+    padding: 20px 20px 60px 20px; 
+}
+
+.about-me-simple h3 {
+    font-size: 36px;
+    margin-top: 0;       
+    margin-bottom: 15px; 
+}
+
+.about-me-simple p {
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 0 auto;       /* Центрує сам текстовий блок */
+    max-width: 700px;     /* Робить текст вужчим. Чим менше число, тим вужчий текст */
+}
+/* ==========================================
+   СЕКЦІЯ КОНТАКТІВ (ЧОРНИЙ ФОН)
+   ========================================== */
+.contacts-section {
+    position: relative;
+    padding: 80px 20px;
+    background-color: #000000; /* Робимо фон повністю чорним */
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contacts-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px; 
+    text-align: center;
+}
+
+/* Заголовок Контакти */
+.contacts-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #0066ff; /* Яскраво-синій колір (можна змінити на #ffffff, якщо треба білий) */
+    margin-top: 0;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+/* Посилання: Телефон та WhatsApp */
+.contacts-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #0066ff; /* Сині посилання як на фото */
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.contact-link:hover {
+    opacity: 0.8;
+}
+
+.divider {
+    color: #0066ff;
+    font-weight: 400;
+}
+
+/* Стилі форми та інпутів */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #333333; /* Темно-сіра рамка, щоб інпути стильно виділялися на чорному */
+    border-radius: 12px; 
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    color: #ffffff; /* Текст, який ви пишете в полях, тепер буде білим */
+    background-color: #111111; /* Самі поля робимо темно-сірими (або #ffffff, якщо хочете залишити їх білими) */
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Ефект при кліку на поле */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 8px rgba(0, 102, 255, 0.3);
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+/* Текст підказки (плейсхолдер) всередині полів */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #777777; /* Робимо підказки трохи світлішими, щоб їх було видно */
+}
+
+/* Велика синя кнопка */
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: #2b66f5; 
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(43, 102, 245, 0.3);
+}
+
+.btn-submit:hover {
+    background-color: #1a52d4; 
+}
+
+.btn-submit:active {
+    transform: scale(0.99); 
+}
+
+
+/* ==========================================
+   СЕКЦІЯ КОНТАКТІВ (ЧОРНИЙ ФОН + ФІОЛЕТОВІ ЕЛЕМЕНТИ)
+   ========================================== */
+.contacts-section {
+    position: relative;
+    padding: 80px 20px;
+    background-color: #000000; /* Чорний фон сайту */
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contacts-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px; 
+    text-align: center;
+}
+
+/* Заголовок Контакти */
+.contacts-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #a855f7; /* Гарний фіолетовий колір */
+    margin-top: 0;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+/* Посилання: Телефон та WhatsApp */
+.contacts-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #a855f7; /* Фіолетові посилання */
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.contact-link:hover {
+    opacity: 0.8;
+}
+
+.divider {
+    color: #a855f7;
+    font-weight: 400;
+}
+
+/* Стилі форми та інпутів */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #333333; /* Темні рамки */
+    border-radius: 12px; 
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    color: #ffffff; /* Білий текст при введенні */
+    background-color: #111111; /* Темні поля */
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Ефект підсвічування фіолетовим при кліку на поле */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+/* Текст підказки всередині полів */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #777777; 
+}
+
+/* Велика фіолетова кнопка відправки */
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: #a855f7; /* Фіолетовий колір кнопки */
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+}
+
+.btn-submit:hover {
+    background-color: #9333ea; /* Темніший фіолетовий при наведенні */
+}
+
+.btn-submit:active {
+    transform: scale(0.99); 
+}
+
